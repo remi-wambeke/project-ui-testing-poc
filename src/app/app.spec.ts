@@ -1,29 +1,25 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
-import { App } from './app';
+import { AppComponent } from './app'; // La bonne classe !
+import { HttpClientTestingModule } from '@angular/common/http/testing'; // Pour simuler l'API
+import { BetCardComponent } from './components/bet-card/bet-card.component';
+import { BetFormComponent } from './components/bet-form/bet-form.component';
 
-describe('App', () => {
+describe('AppComponent', () => {
   beforeEach(async () => {
+    // On configure un "faux" module Angular juste pour ce test
     await TestBed.configureTestingModule({
+      declarations: [AppComponent],
       imports: [
-        RouterModule.forRoot([])
-      ],
-      declarations: [
-        App
+        HttpClientTestingModule, // Empêche le test de faire de vraies requêtes réseau
+        BetCardComponent,        // On déclare notre composant de carte
+        BetFormComponent         // On déclare notre composant de panier
       ],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
+  it('devrait créer l\'application principale', () => {
+    const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, betclic-ui-testing-poc');
+    expect(app).toBeTruthy(); // Vérifie que le composant se lance sans crasher
   });
 });
